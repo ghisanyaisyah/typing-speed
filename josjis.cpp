@@ -17,8 +17,8 @@ const double TARGET_WPM = 30.0;
 int main() {
     
     const char* kalimat[] = {
-        "hidup", "ganyang", "fufufafa", "teddy", "buna",
-        "wowo", "wong ditawari kok", "lo siento", "wilson", "febriono",
+        "hidup sekedar hidup monyet pun hidup pintar sekedar pintar gajah pun pintar", "pernah gk ready pernah, pernah gk ready pernah", "fufufafa", "teddy", "buna",
+        "saya akan kembali ke kota saya solo, sebagai rakyat biasa", "wong ditawari kok", "lo siento", "wilson", "febriono",
         "ajeng", "rawon", "seto", "josjis", "jokowi"
     };
     int jumlahKalimat = 15;
