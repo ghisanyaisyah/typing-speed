@@ -16,12 +16,12 @@ const double TARGET_WPM = 30.0;
 
 int main() {
     
-    const char* kata[] = {
+    const char* kalimat[] = {
         "hidup", "ganyang", "fufufafa", "teddy", "buna",
         "wowo", "wong ditawari kok", "lo siento", "wilson", "febriono",
         "ajeng", "rawon", "seto", "josjis", "jokowi"
     };
-    int jumlahKata = 15;
+    int jumlahKalimat = 15;
 
     srand(time(0));   
 
@@ -49,7 +49,7 @@ int main() {
         mvprintw(2, 5, "=== GAME TYPING SPEED ===");
         attroff(COLOR_PAIR(3));
 
-        mvprintw(4, 5, "Ketik huruf pada kata yang muncul secepat mungkin.");
+        mvprintw(4, 5, "Ketik huruf pada kalimat yang muncul secepat mungkin.");
         mvprintw(6, 5, "Pilih level:");
         mvprintw(7, 5, "  [1] Easy   (%d detik)", WAKTU_EASY);
         mvprintw(8, 5, "  [2] Medium (%d detik)", WAKTU_MEDIUM);
@@ -93,13 +93,13 @@ int main() {
     getch();
 
    
-    int indeks      = rand() % jumlahKata;  
-    int posisi      = 0;                   
-    int benar       = 0;                    
-    int salah       = 0;  
-    bool adaSalah   = false;
-    int kataSelesai = 0;                    
-    int sisa        = batasWaktu;           
+    int indeks         = rand() % jumlahKalimat;  
+    int posisi         = 0;                   
+    int benar          = 0;                    
+    int salah          = 0;  
+    bool adaSalah      = false;
+    int kalimatSelesai = 0;                    
+    int sisa           = batasWaktu;           
 
     nodelay(stdscr, TRUE);       
     time_t mulai = time(0);     
@@ -113,17 +113,17 @@ int main() {
        
         int ch = getch();
         if (ch != ERR) {
-            if (ch == kata[indeks][posisi]) {
+            if (ch == kalimat[indeks][posisi]) {
                 posisi++;
 
                 
-                if (posisi == (int)strlen(kata[indeks])) {
+                if (posisi == (int)strlen(kalimat[indeks])) {
                     if (!adaSalah) {
                         benar++;
                     }
 
-                    kataSelesai++;
-                    indeks = rand() % jumlahKata;
+                    kalimatSelesai++;
+                    indeks = rand() % jumlahKalimat;
                     posisi = 0;
                     adaSalah = false;
                 }
@@ -148,17 +148,17 @@ int main() {
         }
         mvprintw(4, 6 + batasWaktu, "]");
 
-        mvprintw(6, 5, "Skor kata : %d", kataSelesai);
+        mvprintw(6, 5, "Skor kata : %d", kalimatSelesai);
         mvprintw(7, 5, "Salah     : %d", salah);
 
         mvprintw(10, 5, "Ketik: ");
-        for (int i = 0; i < (int)strlen(kata[indeks]); i++) {
+        for (int i = 0; i < (int)strlen(kalimat[indeks]); i++) {
             if (i < posisi) {
                 attron(COLOR_PAIR(1));
-                mvprintw(10, 12 + i, "%c", kata[indeks][i]);
+                mvprintw(10, 12 + i, "%c", kalimat[indeks][i]);
                 attroff(COLOR_PAIR(1));
             } else {
-                mvprintw(10, 12 + i, "%c", kata[indeks][i]);
+                mvprintw(10, 12 + i, "%c", kalimat[indeks][i]);
             }
         }
 
@@ -206,7 +206,7 @@ int main() {
     mvprintw(2, 5, "=== WAKTU HABIS! (Level %s) ===", namaLevel);
     attroff(COLOR_PAIR(2));
 
-    mvprintw(4, 5, "Kata selesai    : %d", kataSelesai);
+    mvprintw(4, 5, "Kata selesai    : %d", kalimatSelesai);
     mvprintw(5, 5, "Ketikan benar   : %d", benar);
     mvprintw(6, 5, "Ketikan salah   : %d", salah);
     mvprintw(7, 5, "Kecepatan (WPM) : %.1f", wpm);
