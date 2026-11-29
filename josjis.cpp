@@ -18,7 +18,7 @@ int main() {
     
     const char* kalimat[] = {
         "hidup sekedar hidup monyet pun hidup pintar sekedar pintar gajah pun pintar", "pernah gk ready pernah, pernah gk ready pernah", "fufufafa", "teddy", "buna",
-        "saya akan kembali ke kota saya solo, sebagai rakyat biasa", "wong ditawari kok", "lo siento", "wilson", "febriono",
+        "saya akan kembali ke kota saya solo, sebagai rakyat biasa", "ayo ayo ganyang fufufafa ganyang fufufafa sekarang juga", "dihina hina saya diam, tapi hari ini saya akan lawan", "mbg mas bahlil ganteng, buah apa yang paling manis, buahlil tambah ganteng aja", "febriono",
         "ajeng", "rawon", "seto", "josjis", "jokowi"
     };
     int jumlahKalimat = 15;
