@@ -96,7 +96,8 @@ int main() {
     int indeks      = rand() % jumlahKata;  
     int posisi      = 0;                   
     int benar       = 0;                    
-    int salah       = 0;                   
+    int salah       = 0;  
+    bool adaSalah   = false;
     int kataSelesai = 0;                    
     int sisa        = batasWaktu;           
 
@@ -113,17 +114,22 @@ int main() {
         int ch = getch();
         if (ch != ERR) {
             if (ch == kata[indeks][posisi]) {
-                benar++;
                 posisi++;
 
                 
                 if (posisi == (int)strlen(kata[indeks])) {
+                    if (!adaSalah) {
+                        benar++;
+                    }
+
                     kataSelesai++;
                     indeks = rand() % jumlahKata;
                     posisi = 0;
+                    adaSalah = false;
                 }
             } else if (ch >= 32 && ch <= 126) {
                 salah++;
+                adaSalah = true;
             }
         }
 
@@ -162,16 +168,18 @@ int main() {
 
     
     double menit   = batasWaktu / 60.0;
-    double wpm     = (benar / 5.0) / menit;     
-    int    total   = benar + salah;
-    double akurasi = 0;
-    if (total > 0) akurasi = (benar * 100.0) / total;
+    double wpm     = benar / menit;     
+    int    total   = (benar * 5) + salah;
+    double akurasi = 0.0;
+    if (total > 0) {
+        akurasi = ((benar * 50.0) / total) * 100.0;
+    }
 
-    
     double nilai = (wpm / TARGET_WPM) * akurasi;
-    if (nilai > 100) nilai = 100;
+    if (nilai > 100) {
+        nilai = 100;
+    }
 
-   
     const char* predikat;
     int         warna;
 
