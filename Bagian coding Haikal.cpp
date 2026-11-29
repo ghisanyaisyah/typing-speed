@@ -17,7 +17,7 @@ const double TARGET_WPM = 30.0;
 
 int main() {
     
-    const char* kata[] = {
+    const char* kalimat[] = {
         "hidup", "ganyang", "fufufafa", "teddy", "buna",
         "wowo", "wong ditawari kok", "lo siento", "wilson", "febriono",
         "ajeng", "rawon", "seto", "josjis", "jokowi"
