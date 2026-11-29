@@ -16,13 +16,10 @@ const int WAKTU_HARD   = 15;
 const double TARGET_WPM = 30.0;
 
 int main() {
-    
     const char* kalimat[] = {
-        "hidup", "ganyang", "fufufafa", "teddy", "buna",
-        "wowo", "wong ditawari kok", "lo siento", "wilson", "febriono",
-        "ajeng", "rawon", "seto", "josjis", "jokowi"
+        "singkat saja, pucuk ubi pucuk kangkung banyak bunyi pecah muncung" , "lakum dinukum waliyadin,aku aku kau kau, aku idak ganggu hidup kau kau dak usah ngucak hidup aku" , 
     };
-    int jumlahKata = 15;
+    int jumlahKalimat = 15;
 
     srand(time(0));   
 
