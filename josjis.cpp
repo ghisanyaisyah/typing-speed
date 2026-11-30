@@ -20,9 +20,9 @@ int main() {
     const char* kalimat[] = {
         "hidup sekedar hidup monyet pun hidup pintar sekedar pintar gajah pun pintar",
         "pernah gk ready pernah, pernah gk ready pernah",
-        "fufufafa",
-        "teddy",
-        "buna",
+        "pucuk ubi pucuk kangkung banyak bunyi pecah muncung",
+        "yo ndak tau kok tanya saya",
+        "ke ambon a akhlak bon semua direbonkan",
         "saya akan kembali ke kota saya solo, sebagai rakyat biasa",
         "ayo ayo ganyang fufufafa ganyang fufufafa sekarang juga",
         "dihina hina saya diam, tapi hari ini saya akan lawan",
