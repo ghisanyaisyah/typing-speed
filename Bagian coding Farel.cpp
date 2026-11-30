@@ -1,14 +1,16 @@
-double menit   = batasWaktu / 60.0;
-    double wpm     = (benar / 5.0) / menit;     
-    int    total   = benar + salah;
-    double akurasi = 0;
-    if (total > 0) akurasi = (benar * 100.0) / total;
+ double menit   = batasWaktu / 60.0;
+    double wpm     = kataBenar / menit;           
 
-    
+    double akurasi = 0.0;
+    if (kataSelesai > 0) {
+        akurasi = (kataBenar * 100.0) / kataSelesai;   
+    }
+
     double nilai = (wpm / TARGET_WPM) * akurasi;
-    if (nilai > 100) nilai = 100;
+    if (nilai > 100) {
+        nilai = 100;
+    }
 
-   
     const char* predikat;
     int         warna;
 
@@ -26,23 +28,24 @@ double menit   = batasWaktu / 60.0;
         warna = 2;
     }
 
-   
-    nodelay(stdscr, FALSE);  
-    flushinp();               
+    
+    nodelay(stdscr, FALSE);
+    flushinp();
     clear();
 
     attron(COLOR_PAIR(2));
     mvprintw(2, 5, "=== WAKTU HABIS! (Level %s) ===", namaLevel);
     attroff(COLOR_PAIR(2));
 
-    mvprintw(4, 5, "Kata selesai    : %d", kataSelesai);
-    mvprintw(5, 5, "Ketikan benar   : %d", benar);
-    mvprintw(6, 5, "Ketikan salah   : %d", salah);
-    mvprintw(7, 5, "Kecepatan (WPM) : %.1f", wpm);
-    mvprintw(8, 5, "Akurasi         : %.1f %%", akurasi);
-    mvprintw(10, 5, "Nilai           : %.1f", nilai);
+    mvprintw(4, 5, "Kalimat selesai : %d", kalimatSelesai);
+    mvprintw(5, 5, "Kata selesai    : %d", kataSelesai);
+    mvprintw(6, 5, "Kata benar      : %d", kataBenar);
+    mvprintw(7, 5, "Ketikan salah   : %d", salah);
+    mvprintw(8, 5, "Kecepatan (WPM) : %.1f", wpm);
+    mvprintw(9, 5, "Akurasi         : %.1f %%", akurasi);
+    mvprintw(11, 5, "Nilai           : %.1f", nilai);
 
-    mvprintw(11, 5, "Predikat        : ");
+    mvprintw(12, 5, "Predikat        : ");
     attron(COLOR_PAIR(warna));
-    mvprintw(11, 23, "%s", predikat);
+    mvprintw(12, 23, "%s", predikat);
     attroff(COLOR_PAIR(warna));
