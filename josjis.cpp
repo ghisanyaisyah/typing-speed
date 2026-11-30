@@ -1,45 +1,50 @@
-#include <ncurses.h>   
-#include <unistd.h>    
-#include <ctime>       
-#include <cstdlib>     
-#include <cstring>  
-#include <windows.h>   
+#include <ncurses.h>
+#include <unistd.h>
+#include <ctime>
+#include <cstdlib>
+#include <cstring>
+#include <windows.h>
 using namespace std;
-
 
 const int WAKTU_EASY   = 40;
 const int WAKTU_MEDIUM = 30;
 const int WAKTU_HARD   = 15;
 
+const double TARGET_WPM = 30.0;   
 
-const double TARGET_WPM = 30.0;
+const int KOLOM_AWAL = 5;    
+const int KOLOM_MAKS = 55;   
 
 int main() {
-    
+
     const char* kalimat[] = {
-        "hidup sekedar hidup monyet pun hidup pintar sekedar pintar gajah pun pintar", "pernah gk ready pernah, pernah gk ready pernah", "fufufafa", "teddy", "buna",
-        "saya akan kembali ke kota saya solo, sebagai rakyat biasa", "ayo ayo ganyang fufufafa ganyang fufufafa sekarang juga", "dihina hina saya diam, tapi hari ini saya akan lawan", "mbg mas bahlil ganteng, buah apa yang paling manis, buahlil tambah ganteng aja", "febriono",
-        "ajeng", "rawon", "seto", "josjis", "jokowi"
+        "hidup sekedar hidup monyet pun hidup pintar sekedar pintar gajah pun pintar",
+        "pernah gk ready pernah, pernah gk ready pernah",
+        "fufufafa",
+        "teddy",
+        "buna",
+        "saya akan kembali ke kota saya solo, sebagai rakyat biasa",
+        "ayo ayo ganyang fufufafa ganyang fufufafa sekarang juga",
+        "dihina hina saya diam, tapi hari ini saya akan lawan",
+        "mbg mas bahlil ganteng, buah apa yang paling manis, buahlil tambah ganteng aja"
     };
-    int jumlahKalimat = 15;
+    int jumlahKalimat = 9;
 
-    srand(time(0));   
+    srand(time(0));
 
-    
     initscr();
     cbreak();
     noecho();
     keypad(stdscr, TRUE);
     curs_set(0);
 
-    
     start_color();
-    init_pair(1, COLOR_GREEN,  COLOR_BLACK);  
-    init_pair(2, COLOR_RED,    COLOR_BLACK);  
-    init_pair(3, COLOR_YELLOW, COLOR_BLACK);  
+    init_pair(1, COLOR_GREEN,  COLOR_BLACK);
+    init_pair(2, COLOR_RED,    COLOR_BLACK);
+    init_pair(3, COLOR_YELLOW, COLOR_BLACK);
 
     
-    int         batasWaktu = 0;     
+    int         batasWaktu = 0;
     const char* namaLevel  = "";
     int         pilihan;
 
@@ -49,7 +54,7 @@ int main() {
         mvprintw(2, 5, "=== GAME TYPING SPEED ===");
         attroff(COLOR_PAIR(3));
 
-        mvprintw(4, 5, "Ketik huruf pada kalimat yang muncul secepat mungkin.");
+        mvprintw(4, 5, "Ketik kalimat yang muncul secepat mungkin.");
         mvprintw(6, 5, "Pilih level:");
         mvprintw(7, 5, "  [1] Easy   (%d detik)", WAKTU_EASY);
         mvprintw(8, 5, "  [2] Medium (%d detik)", WAKTU_MEDIUM);
@@ -77,7 +82,7 @@ int main() {
                 mvprintw(13, 5, "Pilihan tidak valid! Coba lagi.");
                 attroff(COLOR_PAIR(2));
                 refresh();
-                Sleep(800);   
+                Sleep(800);
                 break;
         }
     }
@@ -92,48 +97,55 @@ int main() {
     refresh();
     getch();
 
-   
-    int indeks         = rand() % jumlahKalimat;  
-    int posisi         = 0;                   
-    int benar          = 0;                    
-    int salah          = 0;  
-    bool adaSalah      = false;
-    int kalimatSelesai = 0;                    
-    int sisa           = batasWaktu;           
+    
+    int  indeks         = rand() % jumlahKalimat;  
+    int  posisi         = 0;                       
+    int  salah          = 0;                      
+    bool adaSalah       = false;                   
+    int  kataBenar      = 0;                     
+    int  kataSelesai    = 0;                       
+    int  kalimatSelesai = 0;                       
+    int  sisa           = batasWaktu;
 
-    nodelay(stdscr, TRUE);       
-    time_t mulai = time(0);     
+    nodelay(stdscr, TRUE);
+    time_t mulai = time(0);
 
-   
+    
     while (sisa > 0) {
 
-       
         sisa = batasWaktu - (int)(time(0) - mulai);
 
-       
         int ch = getch();
         if (ch != ERR) {
+
             if (ch == kalimat[indeks][posisi]) {
                 posisi++;
 
                 
-                if (posisi == (int)strlen(kalimat[indeks])) {
-                    if (!adaSalah) {
-                        benar++;
-                    }
+                bool kataTuntas = (ch == ' ') || (posisi == (int)strlen(kalimat[indeks]));
 
+                if (kataTuntas) {
+                    kataSelesai++;
+                    if (!adaSalah) {
+                        kataBenar++;     
+                    }
+                    adaSalah = false;    
+                }
+
+                
+                if (posisi == (int)strlen(kalimat[indeks])) {
                     kalimatSelesai++;
                     indeks = rand() % jumlahKalimat;
                     posisi = 0;
-                    adaSalah = false;
                 }
+
             } else if (ch >= 32 && ch <= 126) {
                 salah++;
                 adaSalah = true;
             }
         }
 
-       
+        
         erase();
 
         attron(COLOR_PAIR(3));
@@ -148,31 +160,44 @@ int main() {
         }
         mvprintw(4, 6 + batasWaktu, "]");
 
-        mvprintw(6, 5, "Skor kata : %d", kalimatSelesai);
-        mvprintw(7, 5, "Salah     : %d", salah);
+        mvprintw(6, 5, "Kata benar : %d", kataBenar);
+        mvprintw(7, 5, "Salah      : %d", salah);
 
-        mvprintw(10, 5, "Ketik: ");
+        mvprintw(9, 5, "Ketik kalimat ini:");
+
+        int baris = 11;
+        int kolom = KOLOM_AWAL;
+
         for (int i = 0; i < (int)strlen(kalimat[indeks]); i++) {
+            char c = kalimat[indeks][i];
+
+            if (c == ' ' && kolom >= KOLOM_MAKS) {
+                baris++;
+                kolom = KOLOM_AWAL;
+                continue;
+            }
+
             if (i < posisi) {
-                attron(COLOR_PAIR(1));
-                mvprintw(10, 12 + i, "%c", kalimat[indeks][i]);
+                attron(COLOR_PAIR(1));            
+                mvprintw(baris, kolom, "%c", c);
                 attroff(COLOR_PAIR(1));
             } else {
-                mvprintw(10, 12 + i, "%c", kalimat[indeks][i]);
+                mvprintw(baris, kolom, "%c", c);  
             }
+            kolom++;
         }
 
         refresh();
-        Sleep(10);  
+        Sleep(10);
     }
 
     
     double menit   = batasWaktu / 60.0;
-    double wpm     = benar / menit;     
-    int    total   = (benar * 5) + salah;
+    double wpm     = kataBenar / menit;           
+
     double akurasi = 0.0;
-    if (total > 0) {
-        akurasi = ((benar * 50.0) / total) * 100.0;
+    if (kataSelesai > 0) {
+        akurasi = (kataBenar * 100.0) / kataSelesai;   
     }
 
     double nilai = (wpm / TARGET_WPM) * akurasi;
@@ -197,31 +222,32 @@ int main() {
         warna = 2;
     }
 
-   
-    nodelay(stdscr, FALSE);  
-    flushinp();               
+    
+    nodelay(stdscr, FALSE);
+    flushinp();
     clear();
 
     attron(COLOR_PAIR(2));
     mvprintw(2, 5, "=== WAKTU HABIS! (Level %s) ===", namaLevel);
     attroff(COLOR_PAIR(2));
 
-    mvprintw(4, 5, "Kata selesai    : %d", kalimatSelesai);
-    mvprintw(5, 5, "Ketikan benar   : %d", benar);
-    mvprintw(6, 5, "Ketikan salah   : %d", salah);
-    mvprintw(7, 5, "Kecepatan (WPM) : %.1f", wpm);
-    mvprintw(8, 5, "Akurasi         : %.1f %%", akurasi);
-    mvprintw(10, 5, "Nilai           : %.1f", nilai);
+    mvprintw(4, 5, "Kalimat selesai : %d", kalimatSelesai);
+    mvprintw(5, 5, "Kata selesai    : %d", kataSelesai);
+    mvprintw(6, 5, "Kata benar      : %d", kataBenar);
+    mvprintw(7, 5, "Ketikan salah   : %d", salah);
+    mvprintw(8, 5, "Kecepatan (WPM) : %.1f", wpm);
+    mvprintw(9, 5, "Akurasi         : %.1f %%", akurasi);
+    mvprintw(11, 5, "Nilai           : %.1f", nilai);
 
-    mvprintw(11, 5, "Predikat        : ");
+    mvprintw(12, 5, "Predikat        : ");
     attron(COLOR_PAIR(warna));
-    mvprintw(11, 23, "%s", predikat);
+    mvprintw(12, 23, "%s", predikat);
     attroff(COLOR_PAIR(warna));
 
-        mvprintw(13, 5, "Tekan ENTER untuk keluar...");
+    mvprintw(14, 5, "Tekan ENTER untuk keluar...");
     refresh();
 
-    Sleep(1000);   
+    Sleep(1000);
 
     int tombol = getch();
     while (tombol != '\n' && tombol != KEY_ENTER && tombol != '\r') {
