@@ -17,9 +17,17 @@ const double TARGET_WPM = 30.0;
 
 int main() {
     const char* kalimat[] = {
-        "singkat saja, pucuk ubi pucuk kangkung banyak bunyi pecah muncung" , "lakum dinukum waliyadin,aku aku kau kau, aku idak ganggu hidup kau kau dak usah ngucak hidup aku" , 
+        "hidup sekedar hidup monyet pun hidup pintar sekedar pintar gajah pun pintar",
+        "pernah gk ready pernah, pernah gk ready pernah",
+        "pucuk ubi pucuk kangkung banyak bunyi pecah muncung",
+        "yo ndak tau kok tanya saya",
+        "ke ambon a akhlak bon semua direbonkan",
+        "saya akan kembali ke kota saya solo, sebagai rakyat biasa",
+        "ayo ayo ganyang fufufafa ganyang fufufafa sekarang juga",
+        "dihina hina saya diam, tapi hari ini saya akan lawan",
+        "mbg mas bahlil ganteng, buah apa yang paling manis, buahlil tambah ganteng aja" 
     };
-    int jumlahKalimat = 15;
+    int jumlahKalimat = 9;
 
     srand(time(0));   
 
